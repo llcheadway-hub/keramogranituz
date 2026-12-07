@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Распродажа складских остатков керамогранита по специальным ценам.">
+<title>Распродажа керамогранита</title>
+<style>
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 24px;
+  background: #ffffff;
+  color: #172638;
+  font-family: Arial, sans-serif;
+}
+.page {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.hero {
+  width: 100%;
+  margin: 0 0 26px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f4f0e9;
+}
+.hero-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 560px;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-copy {
+  padding: 22px 24px 24px;
+  text-align: center;
+}
+.hero-copy h1 {
+  margin: 0 0 8px;
+  color: #172638;
+  font-size: clamp(22px, 3vw, 34px);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: .015em;
+}
+.hero-copy p {
+  margin: 0;
+  color: #5c6268;
+  font-size: clamp(15px, 1.7vw, 20px);
+  line-height: 1.4;
+}
+@media (max-width: 600px) {
+  body { padding: 10px; }
+  .hero { margin-bottom: 18px; border-radius: 8px; }
+  .hero-image { max-height: none; object-fit: contain; }
+  .hero-copy { padding: 14px 10px 16px; }
+  .hero-copy h1 { font-size: 19px; line-height: 1.2; }
+  .hero-copy p { font-size: 14px; }
+}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="hero">
+  <img class="hero-image" src="banner.webp" alt="Интерьер с керамогранитом">
+  <div class="hero-copy">
+    <h1>РАСПРОДАЖА СКЛАДСКИХ ОСТАТКОВ</h1>
+    <p>Керамогранит по специальным ценам</p>
+  </div>
+</header>
+
+<div class="catalog-filters" id="catalogFilters">
+  <div class="filter-group" data-filter-group="brand">
+    <span class="filter-label">БРЕНД</span>
+    <div class="filter-options">
+      <button class="filter-option" type="button" data-value="Zerde" aria-pressed="false">Zerde</button>
+      <button class="filter-option" type="button" data-value="Steppe" aria-pressed="false">Steppe</button>
+      <button class="filter-option" type="button" data-value="Italon" aria-pressed="false">Italon</button>
+      <button class="filter-option" type="button" data-value="Kerranova" aria-pressed="false">Kerranova</button>
+    </div>
+  </div>
+
+  <div class="filter-group" data-filter-group="size">
+    <span class="filter-label">РАЗМЕР</span>
+    <div class="filter-options">
+      <button class="filter-option" type="button" data-value="60x60" aria-pressed="false">60×60</button>
+      <button class="filter-option" type="button" data-value="60x120" aria-pressed="false">60×120</button>
+      <button class="filter-option" type="button" data-value="30x95" aria-pressed="false">30×95</button>
+      <button class="filter-option" type="button" data-value="80x160" aria-pressed="false">80×160</button>
+    </div>
+  </div>
+
+  <div class="filter-group" data-filter-group="design">
+    <span class="filter-label">ДИЗАЙН</span>
+    <div class="filter-options">
+      <button class="filter-option" type="button" data-value="Мрамор" aria-pressed="false">Мрамор</button>
+      <button class="filter-option" type="button" data-value="Натуральный камень" aria-pressed="false">Натуральный камень</button>
+      <button class="filter-option" type="button" data-value="Бетон" aria-pressed="false">Бетон</button>
+    </div>
+  </div>
+
+  <div class="filter-summary">
+    <span id="filterCount" aria-live="polite">Показаны все товары</span>
+    <button class="filter-reset" id="resetFilters" type="button">Сбросить фильтры</button>
+  </div>
+</div>
+
+<div class="catalog">
+
+  <!-- 1. SUBWAY BASE WHITE -->
+  <article class="product" data-brand="Zerde" data-size="60x60" data-design="Мрамор">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=1FPz4IlKkvbddme7FWtYxZe9PQYwayT93&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=1FPz4IlKkvbddme7FWtYxZe9PQYwayT93&sz=w1200" alt="SUBWAY BASE WHITE">
+      <span class="discount">−50%</span>
+    </button>
+    <h3>SUBWAY BASE WHITE</h3>
+    <p class="manufacturer">ZERDE TILE (КАЗАХСТАН)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×60 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Матовая
+      </span>
+    </div>
+    <p class="stock">В наличии 80 м²</p>
+    <div class="price-row">
+      <p class="new-price">72 600 <span>сум / м²</span></p>
+      <p class="old-price">145 200 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 2. CARRARA WHITE -->
+  <article class="product" data-brand="Zerde" data-size="60x60" data-design="Мрамор">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=1DCz2MeJFg5i3CtS3C7aYxayNbYQle6k-&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=1DCz2MeJFg5i3CtS3C7aYxayNbYQle6k-&sz=w1200" alt="CARRARA WHITE">
+      <span class="discount">−50%</span>
+    </button>
+    <h3>CARRARA WHITE</h3>
+    <p class="manufacturer">ZERDE TILE (КАЗАХСТАН)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×60 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Матовая
+      </span>
+    </div>
+    <p class="stock">В наличии 560 м²</p>
+    <div class="price-row">
+      <p class="new-price">72 600 <span>сум / м²</span></p>
+      <p class="old-price">145 200 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 3. IGUANA BASE WHITE -->
+  <article class="product" data-brand="Zerde" data-size="60x60" data-design="Мрамор">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=1UGlAHiZ9BxjDJnlnZjeKPoqW3w0AHmyv&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=1UGlAHiZ9BxjDJnlnZjeKPoqW3w0AHmyv&sz=w1200" alt="IGUANA BASE WHITE">
+      <span class="discount">−50%</span>
+    </button>
+    <h3>IGUANA BASE WHITE</h3>
+    <p class="manufacturer">ZERDE TILE (КАЗАХСТАН)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×60 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Матовая
+      </span>
+    </div>
+    <p class="stock">В наличии 320 м²</p>
+    <div class="price-row">
+      <p class="new-price">72 600 <span>сум / м²</span></p>
+      <p class="old-price">145 200 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 4. CHARME DEL INV WHITE -->
+  <article class="product" data-brand="Italon" data-size="60x120" data-design="Мрамор">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=1jw2mdZOPLAcFS9CNWsUklGJEHIEWpa_A&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=1jw2mdZOPLAcFS9CNWsUklGJEHIEWpa_A&sz=w1200" alt="CHARME DEL INV WHITE">
+      <span class="discount">−65%</span>
+    </button>
+    <h3>CHARME DEL INV WHITE</h3>
+    <p class="manufacturer">ITALON (РОССИЯ)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×120 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Матовая
+      </span>
+    </div>
+    <p class="stock">В наличии 24 м²</p>
+    <div class="price-row">
+      <p class="new-price">181 500 <span>сум / м²</span></p>
+      <p class="old-price">520 300 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 5. CHARME EXTRA SILVER -->
+  <article class="product" data-brand="Italon" data-size="60x120" data-design="Мрамор">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=1jbOndVRE6mVdmpibshC3Ff9ghxSrLJ1M&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=1jbOndVRE6mVdmpibshC3Ff9ghxSrLJ1M&sz=w1200" alt="CHARME EXTRA SILVER">
+      <span class="discount">−65%</span>
+    </button>
+    <h3>CHARME EXTRA SILVER</h3>
+    <p class="manufacturer">ITALON (РОССИЯ)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×120 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Глянец-люкс
+      </span>
+    </div>
+    <p class="stock">В наличии 25 м²</p>
+    <div class="price-row">
+      <p class="new-price">205 700 <span>сум / м²</span></p>
+      <p class="old-price">580 800 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 6. CHARME DEL EMP DARK -->
+  <article class="product" data-brand="Italon" data-size="80x160" data-design="Мрамор">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=1JqEvSEqgw6QA_4WO2FMM0hGmv2MgKgCG&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=1JqEvSEqgw6QA_4WO2FMM0hGmv2MgKgCG&sz=w1200" alt="CHARME DEL EMP DARK">
+      <span class="discount">−65%</span>
+    </button>
+    <h3>CHARME DEL EMP DARK</h3>
+    <p class="manufacturer">ITALON (РОССИЯ)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        80×160 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Матовая
+      </span>
+    </div>
+    <p class="stock">В наличии 37 м²</p>
+    <div class="price-row">
+      <p class="new-price">181 500 <span>сум / м²</span></p>
+      <p class="old-price">516 186 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 7. MARBLE TREND K-1006/LR -->
+  <article class="product" data-brand="Kerranova" data-size="60x120" data-design="Мрамор">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=17iOIJYop7mZkte8W9lVbH_L8o6vMX7je&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=17iOIJYop7mZkte8W9lVbH_L8o6vMX7je&sz=w1200" alt="MARBLE TREND K-1006/LR">
+      <span class="discount">−55%</span>
+    </button>
+    <h3>MARBLE TREND K-1006/LR</h3>
+    <p class="manufacturer">KERRANOVA (РОССИЯ)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×120 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Глянцевая
+      </span>
+    </div>
+    <p class="stock">В наличии 120 м²</p>
+    <div class="price-row">
+      <p class="new-price">157 300 <span>сум / м²</span></p>
+      <p class="old-price">350 900 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 8. LIBERTY ROME BROWN -->
+  <article class="product" data-brand="Steppe" data-size="60x120" data-design="Мрамор">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=1oZbeDHHv2s2HPyZctl358zyQ0aUd_m39&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=1oZbeDHHv2s2HPyZctl358zyQ0aUd_m39&sz=w1200" alt="LIBERTY ROME BROWN">
+      <span class="discount">−55%</span>
+    </button>
+    <h3>LIBERTY ROME BROWN</h3>
+    <p class="manufacturer">STEPPE CERAMICS (КАЗАХСТАН)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×120 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Матовая
+      </span>
+    </div>
+    <p class="stock">В наличии 490 м²</p>
+    <div class="price-row">
+      <p class="new-price">84 700 <span>сум / м²</span></p>
+      <p class="old-price">187 550 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 9. CHESTER BASE BROWN -->
+  <article class="product" data-brand="Zerde" data-size="60x60" data-design="Натуральный камень">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=1WFdEIoCe0aA8klrskHC9-5hE2t-OhLCF&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=1WFdEIoCe0aA8klrskHC9-5hE2t-OhLCF&sz=w1200" alt="CHESTER BASE BROWN">
+      <span class="discount">−50%</span>
+    </button>
+    <h3>CHESTER BASE BROWN</h3>
+    <p class="manufacturer">ZERDE TILE (КАЗАХСТАН)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×60 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Матовая
+      </span>
+    </div>
+    <p class="stock">В наличии 651 м²</p>
+    <div class="price-row">
+      <p class="new-price">72 600 <span>сум / м²</span></p>
+      <p class="old-price">145 200 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 10. TREVI RELIEF GRAY -->
+  <article class="product" data-brand="Zerde" data-size="60x60" data-design="Натуральный камень">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=1IptkkPRvzOY1nQzbD5mlZ5hH26WhbQux&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=1IptkkPRvzOY1nQzbD5mlZ5hH26WhbQux&sz=w1200" alt="TREVI RELIEF GRAY">
+      <span class="discount">−50%</span>
+    </button>
+    <h3>TREVI RELIEF GRAY</h3>
+    <p class="manufacturer">ZERDE TILE (КАЗАХСТАН)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×60 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Матовая
+      </span>
+    </div>
+    <p class="stock">В наличии 210 м²</p>
+    <div class="price-row">
+      <p class="new-price">72 600 <span>сум / м²</span></p>
+      <p class="old-price">145 200 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 11. VOLTERA RELIEF GRAY -->
+  <article class="product" data-brand="Zerde" data-size="60x60" data-design="Натуральный камень">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=11z0DUtvnyZRWdnQwSZG3ZAIHjywwA-L0&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=11z0DUtvnyZRWdnQwSZG3ZAIHjywwA-L0&sz=w1200" alt="VOLTERA RELIEF GRAY">
+      <span class="discount">−50%</span>
+    </button>
+    <h3>VOLTERA RELIEF GRAY</h3>
+    <p class="manufacturer">ZERDE TILE (КАЗАХСТАН)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×60 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Матовая
+      </span>
+    </div>
+    <p class="stock">В наличии 291 м²</p>
+    <div class="price-row">
+      <p class="new-price">72 600 <span>сум / м²</span></p>
+      <p class="old-price">145 200 сум / м²</p>
+    </div>
+  </article>
+
+  <!-- 12. REEF STONE BASE GRAY -->
+  <article class="product" data-brand="Zerde" data-size="60x60" data-design="Натуральный камень">
+    <button class="photo" type="button" data-full="https://drive.google.com/thumbnail?id=1hfTIVDSiEtlxiRRWEQHNBac3HmGhw8KH&sz=w2000">
+      <img src="https://drive.google.com/thumbnail?id=1hfTIVDSiEtlxiRRWEQHNBac3HmGhw8KH&sz=w1200" alt="REEF STONE BASE GRAY">
+      <span class="discount">−50%</span>
+    </button>
+    <h3>REEF STONE BASE GRAY</h3>
+    <p class="manufacturer">ZERDE TILE (КАЗАХСТАН)</p>
+    <div class="specs">
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16"/><path d="M4 7h4"/><path d="M4 12h3"/><path d="M4 17h4"/><path d="M8 4h12v16H8z"/><path d="M12 4v4"/><path d="M16 4v3"/></svg>
+        60×60 см
+      </span>
+      <span class="spec-item">
+        <svg viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+        Матовая
+      </span>
+    </div>
+    <p class="stock">В наличии 631 м²</p>
+    <div class="price-row">
+      <p class="new-price">72 600 <span>сум / м²</span></p>
+      <p class="old-price">145 200 сум / м²</p>
+    </div>
+  </article>
+
+</div>
+
+<div class="photo-modal" id="photoModal">
+  <button class="modal-close" type="button" aria-label="Закрыть">×</button>
+  <img id="modalImage" src="" alt="Увеличенное изображение плитки">
+</div>
+
+<style>
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px 20px;
+  width: 100%;
+  font-family: Arial, sans-serif;
+  color: #172638;
+  box-sizing: border-box;
+}
+.product { min-width: 0; }
+.photo {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #fff;
+  border: 0;
+  padding: 0;
+  cursor: zoom-in;
+  text-align: left;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.discount {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: #bd2026;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  padding: 7px 11px;
+  border-radius: 4px;
+}
+.product h3 {
+  font-size: 16px;
+  line-height: 1.25;
+  margin: 12px 0 7px;
+  font-weight: 700;
+}
+.manufacturer {
+  font-size: 11px;
+  color: #66717c;
+  margin: -3px 0 6px;
+}
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+  color: #48515b;
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+.spec-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.spec-item svg {
+  display: block;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.stock {
+  color: #39834a;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+.price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 5px;
+}
+.new-price {
+  color: #bd2026;
+  font-size: 19px;
+  font-weight: 700;
+  margin: 0;
+  white-space: nowrap;
+}
+.new-price span {
+  font-size: 12px;
+  font-weight: 400;
+}
+.old-price {
+  color: #666;
+  text-decoration: line-through;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+  white-space: nowrap;
+}
+.photo-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background: rgba(0, 0, 0, 0.88);
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  box-sizing: border-box;
+  cursor: zoom-out;
+}
+.photo-modal.active { display: flex; }
+.photo-modal img {
+  display: block;
+  max-width: 94%;
+  max-height: 90%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  cursor: default;
+}
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 23px;
+  line-height: 32px;
+  padding: 0;
+  text-align: center;
+  cursor: pointer;
+  z-index: 2;
+}
+.catalog-filters {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 0 26px;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #fff;
+  font-family: Arial, sans-serif;
+}
+.filter-group { margin: 0 0 14px; }
+.filter-group:last-of-type { margin-bottom: 12px; }
+.filter-label {
+  display: block;
+  margin: 0 0 8px;
+  color: #66717c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
+.filter-options { display: flex; flex-wrap: wrap; gap: 7px; }
+.filter-option {
+  border: 1px solid #d7dce1;
+  border-radius: 20px;
+  padding: 8px 13px;
+  background: #fff;
+  color: #263442;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+}
+.filter-option:hover { border-color: #263442; }
+.filter-option.active {
+  border-color: #263442;
+  background: #263442;
+  color: #fff;
+}
+.filter-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #edf0f2;
+  color: #66717c;
+  font-size: 12px;
+}
+.filter-reset {
+  border: 0;
+  padding: 4px 0;
+  background: transparent;
+  color: #bd2026;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.product[hidden] { display: none !important; }
+
+@media (max-width: 600px) {
+  .catalog-filters { padding: 12px; margin-bottom: 20px; }
+  .filter-option { font-size: 12px; padding: 7px 10px; }
+  .filter-summary { font-size: 11px; }
+  .catalog {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 12px;
+  }
+  .product h3 {
+    font-size: 13px;
+    line-height: 1.25;
+    margin-top: 8px;
+  }
+  .manufacturer { font-size: 10px; }
+  .specs { font-size: 11px; gap: 4px 8px; }
+  .spec-item { gap: 4px; }
+  .spec-item svg {
+    width: 13px;
+    height: 13px;
+    flex-basis: 13px;
+  }
+  .stock { font-size: 11px; }
+  .price-row { gap: 6px; }
+  .new-price { font-size: 15px; }
+  .new-price span { font-size: 10px; }
+  .old-price {
+    font-size: 11px;
+    font-weight: 600;
+    color: #666;
+  }
+  .discount {
+    top: 6px;
+    right: 6px;
+    font-size: 12px;
+    padding: 5px 7px;
+  }
+  .photo-modal { padding: 12px; }
+  .photo-modal img {
+    max-width: 96%;
+    max-height: 88%;
+  }
+}
+</style>
+
+<script>
+(function () {
+  const modal = document.getElementById('photoModal');
+  const modalImage = document.getElementById('modalImage');
+  const closeButton = modal.querySelector('.modal-close');
+
+  function openModal(url) {
+    modalImage.src = url;
+    modal.classList.add('active');
+  }
+
+  function closeModal() {
+    modal.classList.remove('active');
+    modalImage.src = '';
+  }
+
+  document.querySelectorAll('.catalog .photo').forEach(function (button) {
+    button.addEventListener('click', function () {
+      openModal(button.dataset.full);
+    });
+  });
+
+  closeButton.addEventListener('click', closeModal);
+
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal) closeModal();
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') closeModal();
+  });
+
+  const filterPanel = document.getElementById('catalogFilters');
+  const products = Array.from(document.querySelectorAll('.catalog .product'));
+  const countLabel = document.getElementById('filterCount');
+  const resetButton = document.getElementById('resetFilters');
+
+  const selected = {
+    brand: new Set(),
+    size: new Set(),
+    design: new Set()
+  };
+
+  function applyFilters() {
+    let visibleCount = 0;
+
+    products.forEach(function (product) {
+      const matchesBrand =
+        selected.brand.size === 0 ||
+        selected.brand.has(product.dataset.brand);
+
+      const matchesSize =
+        selected.size.size === 0 ||
+        selected.size.has(product.dataset.size);
+
+      const matchesDesign =
+        selected.design.size === 0 ||
+        selected.design.has(product.dataset.design);
+
+      const isVisible = matchesBrand && matchesSize && matchesDesign;
+
+      product.hidden = !isVisible;
+
+      if (isVisible) visibleCount++;
+    });
+
+    countLabel.textContent =
+      visibleCount === products.length &&
+      selected.brand.size === 0 &&
+      selected.size.size === 0 &&
+      selected.design.size === 0
+        ? 'Показаны все товары'
+        : 'Найдено товаров: ' + visibleCount;
+  }
+
+  filterPanel.querySelectorAll('.filter-group').forEach(function (group) {
+    const groupName = group.dataset.filterGroup;
+
+    group.querySelectorAll('.filter-option').forEach(function (button) {
+      button.addEventListener('click', function () {
+        const value = button.dataset.value;
+
+        if (selected[groupName].has(value)) {
+          selected[groupName].delete(value);
+          button.classList.remove('active');
+          button.setAttribute('aria-pressed', 'false');
+        } else {
+          selected[groupName].add(value);
+          button.classList.add('active');
+          button.setAttribute('aria-pressed', 'true');
+        }
+
+        applyFilters();
+      });
+    });
+  });
+
+  resetButton.addEventListener('click', function () {
+    Object.keys(selected).forEach(function (key) {
+      selected[key].clear();
+    });
+
+    filterPanel.querySelectorAll('.filter-option').forEach(function (button) {
+      button.classList.remove('active');
+      button.setAttribute('aria-pressed', 'false');
+    });
+
+    applyFilters();
+  });
+})();
+</script>
+
+</main>
+</body>
+</html>
