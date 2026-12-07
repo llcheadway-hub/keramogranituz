@@ -1,2 +1,2 @@
 # title-catalog
-Porcelain title catalog
+Porcelain tile catalog
