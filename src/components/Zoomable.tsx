@@ -14,7 +14,7 @@ export function Zoomable({ image, alt }: { image: ImageProps; alt: string }) {
         <button
           type="button"
           aria-label="Увеличить фото"
-          className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-2xl bg-muted ring-1 ring-foreground/10"
+          className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden ring-1 ring-foreground/10"
         >
           <Image
             {...image}
@@ -42,7 +42,7 @@ export function Zoomable({ image, alt }: { image: ImageProps; alt: string }) {
           height={image.height}
           alt={alt}
           sizes="94vw"
-          className="max-h-[94dvh] max-w-[94vw] rounded-lg object-contain"
+          className="max-h-[94dvh] max-w-[94vw] object-contain"
         />
       </DialogContent>
     </Dialog>

@@ -18,7 +18,7 @@ export default function HomePage() {
     <main id="main">
       <section className="pt-3 sm:pt-6">
         <div className="container-page">
-          <figure className="aspect-1815/867 overflow-hidden rounded-xl bg-muted sm:rounded-2xl">
+          <figure className="aspect-1815/867 overflow-hidden bg-muted">
             <Image
               src={asset('/banner.webp')}
               alt={`Распродажа складских остатков керамогранита — скидки до ${maxDiscount}%`}
