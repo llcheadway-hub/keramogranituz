@@ -20,7 +20,7 @@ export function ProductCard({ p, priority = false }: { p: Product; priority?: bo
   return (
     <Card className="group gap-0 py-0 transition-shadow hover:shadow-[0_10px_30px_-12px_rgb(28_25_23/0.25)] hover:ring-foreground/20 rounded-t-none">
       <Link href={`/tile/${p.slug}/`} className="flex h-full flex-col outline-none" aria-label={productTitle(p)}>
-        <div className="relative aspect-square overflow-hidden bg-muted">
+        <div className="relative aspect-square overflow-hidden">
           {/* contain: 60×120 / 80×160 tiles are not square — show the whole tile */}
           <Image
             {...productImage(p)}
