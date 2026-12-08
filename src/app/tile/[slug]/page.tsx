@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Phone } from 'lucide-react';
 import { ProductCard, StockLabel } from '@/components/ProductCard';
+import { TelegramLogo } from '@/components/TelegramLogo';
 import { Zoomable } from '@/components/Zoomable';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -117,13 +118,19 @@ export default async function ProductPage({ params }: Props) {
           {(phone || telegram) && (
             <div className="mt-6 flex flex-wrap gap-3">
               {phone && (
-                <Button asChild className="h-12 rounded-full px-6">
-                  <a href={`tel:${phone}`}>Позвонить и забронировать</a>
+                <Button asChild className="group h-12 gap-2.5 rounded-full px-6">
+                  <a href={`tel:${phone}`}>
+                    <Phone className="group-hover:animate-ring motion-reduce:group-hover:animate-none" aria-hidden="true" />
+                    Позвонить и забронировать
+                  </a>
                 </Button>
               )}
               {telegram && (
-                <Button asChild variant="outline" className="h-12 rounded-full px-6">
-                  <a href={telegram}>Написать в Telegram</a>
+                <Button asChild variant="outline" className="group h-12 gap-2.5 rounded-full px-6">
+                  <a href={telegram}>
+                    Написать в
+                    <TelegramLogo className="size-7 transition-transform duration-300 ease-out group-hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0" />
+                  </a>
                 </Button>
               )}
             </div>
