@@ -1,14 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import { Cormorant, Montserrat } from 'next/font/google';
 import Link from 'next/link';
-import { Phone, Send } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import { LogoMark } from '@/components/Logo';
+import { TelegramLogo } from '@/components/TelegramLogo';
 import { Button } from '@/components/ui/button';
 import { JsonLd, siteSchema } from '@/lib/schema';
 import { SITE, SITE_URL, formatPhone, maxDiscount } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import './globals.css';
-import Image from 'next/image';
 
 // Both fonts include Cyrillic (Geist from the shadcn preset does not)
 const display = Cormorant({
@@ -83,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Button>
               {telegram && (
                 <Link href={telegram} aria-label="Написать в Telegram" className="rounded-full transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-                  <Image src="/tg-logo.png" alt="Telegram" width={64} height={64} className='size-9' />
+                  <TelegramLogo />
                 </Link>
               )}
               {phone && (
