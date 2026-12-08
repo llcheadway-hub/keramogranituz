@@ -1,6 +1,6 @@
 /**
  * Downloads product photos from Google Drive once and saves them as WebP in several widths
- * to public/tiles/, so the site serves them from GitHub Pages instead of Drive.
+ * to public/tiles/, so the site serves them from Cloudflare Pages instead of Drive.
  * Drive thumbnails are slow (~1 s, redirect, `no-store`), self-hosted files are cached by the CDN.
  *
  * Also writes src/data/image-meta.json: original size and a tiny blurred preview for each photo.

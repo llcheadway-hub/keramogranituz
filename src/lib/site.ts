@@ -6,7 +6,7 @@ export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 /** Public origin + base path, no trailing slash. Change when a custom domain is connected. */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? `https://llcheadway-hub.github.io${BASE_PATH}`
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://keramogranituz.pages.dev'
 ).replace(/\/$/, '');
 
 export const SITE = {

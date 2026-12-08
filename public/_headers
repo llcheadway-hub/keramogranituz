@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers (ignored by GitHub Pages).
+# Cloudflare Pages response headers.
 
 # Next.js build assets have content hashes in their names — cache for a year
 /_next/static/*
