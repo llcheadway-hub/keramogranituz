@@ -1,0 +1,15 @@
+# Cloudflare Pages response headers (ignored by GitHub Pages).
+
+# Next.js build assets have content hashes in their names — cache for a year
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Product photos and the banner keep their names when updated (bun run images --force) — cache for a week
+/tiles/*
+  Cache-Control: public, max-age=604800
+/banner.webp
+  Cache-Control: public, max-age=604800
+
+# Preview deployments (<hash>.<project>.pages.dev) must not be indexed; production is not affected
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
