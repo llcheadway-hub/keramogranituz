@@ -18,8 +18,8 @@ export const SITE = {
   currency: 'UZS',
   /** Fill in to show contact buttons and enrich Organization schema. Empty = hidden. */
   contacts: {
-    phone: '', // e.g. '+998901234567'
-    telegram: '', // e.g. 'https://t.me/username'
+    phone: '+998993532221', // e.g. '+998901234567'
+    telegram: 'https://t.me/zerde_uzb', // e.g. 'https://t.me/username'
     address: '', // e.g. 'г. Ташкент, ул. ...'
   },
 };
@@ -77,6 +77,12 @@ export const imageFile = (p: Product) => {
 export const imageUrl = (p: Product) => imageFile(p).url;
 
 export const formatSize = (size: string) => size.replace('x', '×');
+
+/** Uzbek number for display: +998993532221 → +998 99 353 22 21 (non-breaking spaces). Other formats are left as is. */
+export const formatPhone = (phone: string) => {
+  const m = phone.replace(/[^\d+]/g, '').match(/^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/);
+  return m ? `+998 ${m[1]} ${m[2]} ${m[3]} ${m[4]}`.replace(/ /g, '\u00a0') : phone;
+};
 
 export const formatPrice = (n: number) =>
   new Intl.NumberFormat('ru-RU').format(n).replace(/ /g, ' ');
