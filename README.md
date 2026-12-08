@@ -7,8 +7,7 @@ UI: [shadcn/ui](https://ui.shadcn.com) (Radix, пресет Nova) + Tailwind CSS
 - Данные товаров: `src/data/products.json` (добавить/изменить позицию — правка этого файла).
 - Фото товаров лежат в `public/tiles/` (WebP в нескольких ширинах), их делает `bun run images` из Google Drive по `driveId`. Перед `bun run build` скрипт запускается сам и докачивает только новые позиции. Если фото на Drive заменили — `bun run images --force`. Сгенерированные файлы и `src/data/image-meta.json` коммитятся.
 - Адрес сайта, контакты: `src/lib/site.ts` (`SITE.contacts` — телефон и Telegram появятся на сайте, если заполнить).
-- Деплой: GitHub Actions → GitHub Pages при пуше в `main` (`.github/workflows/deploy.yml`).
-  В настройках репозитория: Settings → Pages → Source: **GitHub Actions**.
+- Сайт: https://keramogranituz.pages.dev — Cloudflare Pages, публикуется при пуше в `main`.
 
 ## Разработка
 
@@ -29,8 +28,8 @@ bunx shadcn@latest add <component>   # добавить компонент shadc
 - Build output directory: `out`
 - Переменные окружения (Production): `BUN_VERSION` = `1.4.5`, `NEXT_PUBLIC_SITE_URL` = адрес сайта, например `https://keramogranituz.pages.dev`
 
-На Cloudflare сайт открывается из корня домена — сборка сама это определяет по переменной `CF_PAGES`.
+Без `NEXT_PUBLIC_SITE_URL` превью-сборки берут свой адрес из `CF_PAGES_URL`, а локальная сборка — `https://keramogranituz.pages.dev`.
 
 ## Свой домен
 
-Добавить `public/CNAME` с доменом, в workflow задать `NEXT_PUBLIC_BASE_PATH=""` и `NEXT_PUBLIC_SITE_URL=https://домен`.
+В проекте Cloudflare Pages: Custom domains → Set up a custom domain, затем поменять `NEXT_PUBLIC_SITE_URL` на `https://домен` и перезапустить деплой.
