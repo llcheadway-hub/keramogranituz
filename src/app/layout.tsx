@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Cormorant, Montserrat } from 'next/font/google';
 import Link from 'next/link';
+import { Phone, Send } from 'lucide-react';
+import { LogoMark } from '@/components/Logo';
 import { Button } from '@/components/ui/button';
 import { JsonLd, siteSchema } from '@/lib/schema';
-import { SITE, SITE_URL, maxDiscount } from '@/lib/site';
+import { SITE, SITE_URL, formatPhone, maxDiscount } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import './globals.css';
 
@@ -65,10 +67,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur-md backdrop-saturate-150">
           <div className="container-page flex h-16 items-center justify-between gap-4">
             <Link href="/" className="flex items-center gap-3" aria-label={`${SITE.name} — на главную`}>
-              <span
-                aria-hidden="true"
-                className="size-8 rounded-md bg-[conic-gradient(var(--primary)_0_25%,var(--input)_0_50%,var(--primary)_0_75%,var(--input)_0)]"
-              />
+              <LogoMark />
               <span className="leading-none">
                 <span className="block font-heading text-2xl font-bold">Керамогранит</span>
                 <span className="mt-1 hidden text-[11px] tracking-[0.12em] text-muted-foreground uppercase sm:block">
@@ -77,17 +76,24 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
             </Link>
             <nav aria-label="Основная навигация" className="flex items-center gap-1 sm:gap-2">
-              <Button asChild variant="ghost" className="h-10 px-3">
+              {/* On phones: catalog link hidden, Telegram and phone as icons — otherwise the header overflows */}
+              <Button asChild variant="ghost" className="hidden h-10 px-3 sm:inline-flex">
                 <Link href="/#catalog">Каталог</Link>
               </Button>
               {telegram && (
-                <Button asChild variant="ghost" className="h-10 px-3">
-                  <a href={telegram}>Telegram</a>
+                <Button asChild variant="ghost" className="size-10 sm:w-auto sm:px-3">
+                  <a href={telegram} aria-label="Написать в Telegram">
+                    <Send className="sm:hidden" aria-hidden="true" />
+                    <span className="hidden sm:inline">Telegram</span>
+                  </a>
                 </Button>
               )}
               {phone && (
-                <Button asChild className="h-10 rounded-full px-4">
-                  <a href={`tel:${phone}`}>{phone}</a>
+                <Button asChild className="size-10 rounded-full sm:w-auto sm:px-4">
+                  <a href={`tel:${phone}`} aria-label={`Позвонить: ${formatPhone(phone)}`}>
+                    <Phone className="sm:hidden" aria-hidden="true" />
+                    <span className="hidden sm:inline">{formatPhone(phone)}</span>
+                  </a>
                 </Button>
               )}
             </nav>

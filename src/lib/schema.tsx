@@ -19,7 +19,7 @@ export function siteSchema() {
     '@id': ORG_ID,
     name: SITE.name,
     url: abs('/'),
-    logo: abs('/banner.webp'),
+    logo: abs('/logo.png'),
   };
   if (phone) org.telephone = phone;
   if (telegram) org.sameAs = [telegram];
