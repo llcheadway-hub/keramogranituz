@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "bun --bun next dev",
+    "images": "bun scripts/build-images.ts",
+    "prebuild": "bun run images",
     "build": "bun --bun next build",
     "start": "bunx serve out"
   },
@@ -23,6 +25,7 @@
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "postcss": "^8.5.34",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2"
   }

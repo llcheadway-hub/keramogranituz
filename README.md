@@ -5,6 +5,7 @@ UI: [shadcn/ui](https://ui.shadcn.com) (Radix, пресет Nova) + Tailwind CSS
 
 - Тема (цвета, радиусы, шрифты): `src/app/globals.css`; компоненты shadcn — `src/components/ui/`.
 - Данные товаров: `src/data/products.json` (добавить/изменить позицию — правка этого файла).
+- Фото товаров лежат в `public/tiles/` (WebP в нескольких ширинах), их делает `bun run images` из Google Drive по `driveId`. Перед `bun run build` скрипт запускается сам и докачивает только новые позиции. Если фото на Drive заменили — `bun run images --force`. Сгенерированные файлы и `src/data/image-meta.json` коммитятся.
 - Адрес сайта, контакты: `src/lib/site.ts` (`SITE.contacts` — телефон и Telegram появятся на сайте, если заполнить).
 - Деплой: GitHub Actions → GitHub Pages при пуше в `main` (`.github/workflows/deploy.yml`).
   В настройках репозитория: Settings → Pages → Source: **GitHub Actions**.

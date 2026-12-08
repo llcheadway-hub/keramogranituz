@@ -2,8 +2,9 @@ import Link from 'next/link';
 import { Layers, Ruler } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
-import { formatPrice, formatSize, imageUrl, productTitle, type Product } from '@/lib/site';
+import { formatPrice, formatSize, productImage, productTitle, type Product } from '@/lib/site';
 import { cn } from '@/lib/utils';
+import Image from 'next/image';
 
 export function StockLabel({ stock, className }: { stock: number; className?: string }) {
   const low = stock < 50;
@@ -17,20 +18,17 @@ export function StockLabel({ stock, className }: { stock: number; className?: st
 
 export function ProductCard({ p, priority = false }: { p: Product; priority?: boolean }) {
   return (
-    <Card className="group gap-0 py-0 transition-shadow hover:shadow-[0_10px_30px_-12px_rgb(28_25_23/0.25)] hover:ring-foreground/20">
+    <Card className="group gap-0 py-0 transition-shadow hover:shadow-[0_10px_30px_-12px_rgb(28_25_23/0.25)] hover:ring-foreground/20 rounded-t-none">
       <Link href={`/tile/${p.slug}/`} className="flex h-full flex-col outline-none" aria-label={productTitle(p)}>
         <div className="relative aspect-square overflow-hidden bg-muted">
           {/* contain: 60×120 / 80×160 tiles are not square — show the whole tile */}
-          <img
-            src={imageUrl(p, 600)}
-            srcSet={`${imageUrl(p, 400)} 400w, ${imageUrl(p, 600)} 600w, ${imageUrl(p, 900)} 900w`}
+          <Image
+            {...productImage(p)}
+            placeholder="blur"
+            style={{ objectFit: 'contain' }}
             sizes="(max-width: 640px) 50vw, (max-width: 1100px) 33vw, 25vw"
             alt={`Керамогранит ${p.name} ${formatSize(p.size)}`}
-            width={600}
-            height={600}
             loading={priority ? 'eager' : 'lazy'}
-            decoding="async"
-            referrerPolicy="no-referrer"
             className="size-full object-contain transition-transform duration-500 group-hover:scale-[1.04]"
           />
           <Badge className="absolute top-2 left-2 h-auto rounded-md bg-sale px-2 py-1 text-xs font-bold text-white sm:top-3 sm:left-3 sm:text-sm">

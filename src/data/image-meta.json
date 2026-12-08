@@ -1,0 +1,137 @@
+{
+  "old-cement-dark": {
+    "width": 500,
+    "height": 500,
+    "blur": "data:image/webp;base64,UklGRiwAAABXRUJQVlA4ICAAAABwAQCdASoQABAAA4BaJZwAANouAADskC08SGEjoEAAAA=="
+  },
+  "chester-base-brown": {
+    "width": 637,
+    "height": 634,
+    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAQCdASoQABAAA4BaJZQC7ADCPmOHAAD+xLQnc4qXhRa9aQi+jdsAAAA="
+  },
+  "carrara-white": {
+    "width": 1254,
+    "height": 1254,
+    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAABwAQCdASoQABAAA4BaJaV2AAGIAAD+8lgvTX3XO3CBokaPcZXXbJJqUwAAAA=="
+  },
+  "liberty-rome-brown": {
+    "width": 521,
+    "height": 1056,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAwAwCdASoQACAAPu1kqU4tJaOiMAgBoB2JQBadBaLGloQAAP7Cvv+rqqnr8buBJWrMvHAfwlqJXMDKvPKtOOgA"
+  },
+  "scorpia-mocha": {
+    "width": 400,
+    "height": 800,
+    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAACwAgCdASoQACAAPu1iqU2ppaQjMAgBMB2JZwAAeyAA/usH+97om1d6JaVYAAAA"
+  },
+  "reef-stone-base-gray": {
+    "width": 635,
+    "height": 635,
+    "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACwAQCdASoQABAAA4BaJZwAAtqijnMAAP7VUbFPV4aKAAAA"
+  },
+  "iguana-base-white": {
+    "width": 1254,
+    "height": 1254,
+    "blur": "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAAAwAQCdASoQABAAA4BaJaQAA3AA/vDypvEosAAA"
+  },
+  "voltera-relief-gray": {
+    "width": 608,
+    "height": 608,
+    "blur": "data:image/webp;base64,UklGRi4AAABXRUJQVlA4ICIAAACQAQCdASoQABAAA4BaJZwAAtuU/FAA/tNxBcre45uBAAAA"
+  },
+  "dacite-base-grey": {
+    "width": 720,
+    "height": 720,
+    "blur": "data:image/webp;base64,UklGRiQAAABXRUJQVlA4IBgAAAAwAQCdASoQABAAA4BaJaQAA3AA/u9gAAA="
+  },
+  "scorpia-grey": {
+    "width": 400,
+    "height": 800,
+    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAADQAgCdASoQACAAPu1iqU2ppaOjMAgBMB2JaQAAhAwAAP4oNUSHZX+HkAA="
+  },
+  "marble-trend-k-1006-lr": {
+    "width": 600,
+    "height": 1200,
+    "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBACdASoQACAAPu1iqU2ppaQiMAgBMB2JZwC7AB0aFsWz7XmOGcq2Q+AA1pb+gKcABagsx6ZNYeMLTvGyBv9k5gaW6lhis3lqfy/T8mbx2oLQ85/ZAF11Sxc4IaVI7yE/Nwv+vAA="
+  },
+  "terraviva-dark": {
+    "width": 526,
+    "height": 1098,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAwCdASoQACIAPu1mqk6ppaOiKqwBMB2JaWo3ACPSCAAA/uWricWVkQksTBQfDrvDt+gNv7Bt3Mjq5+5kAAAA"
+  },
+  "scorpia-anthracite": {
+    "width": 395,
+    "height": 822,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADwAwCdASoQACEAPt1Yo02opSMiNUgBEBuJaQDMWCh3qKff3K0u83OgAPxdUtvWTl2eT23PGGNDafvBuepPNAAA"
+  },
+  "surface-steel": {
+    "width": 595,
+    "height": 1207,
+    "blur": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAACwAwCdASoQACAAPu1iqU2ppaOiMAgBMB2JZQCdAGX1XE0Ue2UQAAD6lC0AW2bhjFZcuGcDjrrwJvVpjjAAAA=="
+  },
+  "terraviva-greige": {
+    "width": 525,
+    "height": 1094,
+    "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAAAQAwCdASoQACEAPt1cpU2opSOiNUgBEBuJZwDLLD9yjwAA/u4CcMbfTlHTwNzZVXp6vCiIY9zeseog6zGsS4AA"
+  },
+  "skyfall-grigio-alpino": {
+    "width": 567,
+    "height": 1163,
+    "blur": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADwAwCdASoQACEAPt1Yo02opSMiNUgBEBuJZ12AVLMO12AomezffwLoAPigav0R/T3oD7pzFzXGj78UWT03YeLSeLfxwL5eVeJL9PYrLC/H4AAA"
+  },
+  "terraviva-grey": {
+    "width": 585,
+    "height": 1213,
+    "blur": "data:image/webp;base64,UklGRk4AAABXRUJQVlA4IEIAAAAQBACdASoQACEAPulip02pJaOiNVgIASAdCWcAzjgcth+xyIPew5e+gAD+7PuVvEIlO8z2OhHercigAa7C+V0AAAA="
+  },
+  "subway-base-white": {
+    "width": 1254,
+    "height": 1254,
+    "blur": "data:image/webp;base64,UklGRigAAABXRUJQVlA4IBwAAABQAQCdASoQABAAA4BaJaQABDOAAP7yjZJPCAAA"
+  },
+  "trevi-relief-gray": {
+    "width": 644,
+    "height": 643,
+    "blur": "data:image/webp;base64,UklGRjIAAABXRUJQVlA4ICYAAADQAQCdASoQABAAA4BaJZQCdAEN/qlssAD+6o+OenhE4Flc5AfkAA=="
+  },
+  "charme-del-emp-dark": {
+    "width": 300,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAABQAwCdASoQACAAPu1iqU2ppaOiMAgBMB2JZwCo9DAu6gz98AD+2InJ96mocaghJ7AuP/xVQnyXFaVoA1YKP7HOxDuo7fGQtbrRg0Zzv6vjJhb/qgviAA=="
+  },
+  "silent-light-grey": {
+    "width": 391,
+    "height": 829,
+    "blur": "data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAABQAwCdASoQACIAPuVkpk2pJiOiNVgIASAciWkAAFAQQ8XtAAD+5rTRa473WEokdaLnPelkzrd3+/oAAAA="
+  },
+  "bastio-biege": {
+    "width": 291,
+    "height": 574,
+    "blur": "data:image/webp;base64,UklGRjgAAABXRUJQVlA4ICwAAADwAgCdASoQACAAPu1iqU2ppaQiMAgBMB2JZwDE2DKUAAD+74jk/KYr00AAAA=="
+  },
+  "charme-extra-silver": {
+    "width": 941,
+    "height": 1672,
+    "blur": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoQABwAPu1iqU2ppaOiMAgBMB2JaQAUYAG1X/gpPeZDAAD8sDi6O6BTK1rnTES4DlA3wKtQ7ile0RF8Q1fDksMEg1MuMa9wqsBjYyEnUVC8qwIA"
+  },
+  "charme-del-inv-white": {
+    "width": 767,
+    "height": 1536,
+    "blur": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoQACAAPu1iqk2ppaQiMAgBMB2JaVL5ADtH+Ntmu1XpAAD+77Q+PhREwgQo/0EhYpyn1USoiz5WYame47R+WSzO6pkSOZ/rhAjsfyZMcfWnzBg0eZZcoWfU2ndgAA=="
+  },
+  "contempora-carbon": {
+    "width": 549,
+    "height": 1142,
+    "blur": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAACQAwCdASoQACEAPt1cpU2rpSOiNUgBcBuJZwDE2Df6/EdylRDIAP7ncJNHUp0hbJC9nklZUeB30AAA"
+  },
+  "bastio-white": {
+    "width": 291,
+    "height": 574,
+    "blur": "data:image/webp;base64,UklGRjYAAABXRUJQVlA4ICoAAACwAgCdASoQACAAPu1iqk2ppaQjMAgBMB2JaQAAeyAA/uyXKckrNocAAAA="
+  },
+  "everstone-moon": {
+    "width": 300,
+    "height": 600,
+    "blur": "data:image/webp;base64,UklGRjoAAABXRUJQVlA4IC4AAADwAgCdASoQACAAPu1iqk2ppaQiMAgBMB2JZwAAg+R5AAD+7e1l73RNH+ZvmQAA"
+  }
+}
