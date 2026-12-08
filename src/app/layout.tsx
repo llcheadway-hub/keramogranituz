@@ -8,6 +8,7 @@ import { JsonLd, siteSchema } from '@/lib/schema';
 import { SITE, SITE_URL, formatPhone, maxDiscount } from '@/lib/site';
 import { cn } from '@/lib/utils';
 import './globals.css';
+import Image from 'next/image';
 
 // Both fonts include Cyrillic (Geist from the shadcn preset does not)
 const display = Cormorant({
@@ -81,19 +82,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <Link href="/#catalog">Каталог</Link>
               </Button>
               {telegram && (
-                <Button asChild variant="ghost" className="size-10 sm:w-auto sm:px-3">
-                  <a href={telegram} aria-label="Написать в Telegram">
-                    <Send className="sm:hidden" aria-hidden="true" />
-                    <span className="hidden sm:inline">Telegram</span>
-                  </a>
-                </Button>
+                <Link href={telegram} aria-label="Написать в Telegram" className="rounded-full transition-transform duration-300 ease-out hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+                  <Image src="/tg-logo.png" alt="Telegram" width={64} height={64} className='size-9' />
+                </Link>
               )}
               {phone && (
-                <Button asChild className="size-10 rounded-full sm:w-auto sm:px-4">
-                  <a href={`tel:${phone}`} aria-label={`Позвонить: ${formatPhone(phone)}`}>
-                    <Phone className="sm:hidden" aria-hidden="true" />
-                    <span className="hidden sm:inline">{formatPhone(phone)}</span>
-                  </a>
+                <Button asChild className="group size-10 rounded-full sm:w-auto sm:px-4">
+                  <Link href={`tel:${phone}`} aria-label={`Позвонить: ${formatPhone(phone)}`}>
+                    <Phone className="sm:hidden group-hover:animate-ring motion-reduce:group-hover:animate-none" aria-hidden="true" />
+                    <span className="hidden sm:flex items-center gap-2.5">
+                      <Phone className="group-hover:animate-ring motion-reduce:group-hover:animate-none" aria-hidden="true" />
+                      {formatPhone(phone)}
+                    </span>
+                  </Link>
                 </Button>
               )}
             </nav>

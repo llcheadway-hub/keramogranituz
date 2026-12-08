@@ -4,6 +4,28 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Phone handset shake on hover (animate-ring) */
+@theme {
+  --animate-ring: ring 0.6s ease-in-out;
+
+  @keyframes ring {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    15%,
+    45%,
+    75% {
+      transform: rotate(-15deg);
+    }
+    30%,
+    60%,
+    90% {
+      transform: rotate(15deg);
+    }
+  }
+}
+
 /* shadcn semantic tokens → Tailwind utilities (bg-primary, text-sale, font-heading …) */
 @theme inline {
   --font-sans: var(--font-sans);
