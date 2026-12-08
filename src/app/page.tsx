@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { Package, Ruler, Tag } from 'lucide-react';
 import { Catalog } from '@/components/Catalog';
 import { Button } from '@/components/ui/button';
@@ -18,11 +19,14 @@ export default function HomePage() {
       <section className="pt-3 sm:pt-6">
         <div className="container-page">
           <figure className="aspect-1815/867 overflow-hidden rounded-xl bg-muted sm:rounded-2xl">
-            <img
+            <Image
               src={asset('/banner.webp')}
               alt={`Распродажа складских остатков керамогранита — скидки до ${maxDiscount}%`}
               width={1815}
               height={867}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              unoptimized
+              preload
               fetchPriority="high"
               className="size-full object-cover"
             />

@@ -12,8 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
-      // Next 15 does not escape image URLs in the sitemap; & must be &amp; for valid XML
-      images: [imageUrl(p, 1200).replace(/&/g, '&amp;')],
+      images: [imageUrl(p)],
     })),
   ];
 }

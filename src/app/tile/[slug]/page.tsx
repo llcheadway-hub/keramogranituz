@@ -16,7 +16,7 @@ import {
 import { Button } from '@/components/ui/button';
 import { Separator } from '@/components/ui/separator';
 import { JsonLd, productSchema } from '@/lib/schema';
-import { SITE, formatPrice, formatSize, getProduct, imageUrl, productTitle, products } from '@/lib/site';
+import { SITE, formatPrice, formatSize, getProduct, imageFile, imageUrl, productImage, productTitle, products } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -42,9 +42,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `tile/${p.slug}/`,
       siteName: SITE.name,
       locale: SITE.locale,
-      images: [{ url: imageUrl(p, 1200), width: 1200, height: 1200, alt: productTitle(p) }],
+      images: [{ ...imageFile(p), alt: productTitle(p) }],
     },
-    twitter: { card: 'summary_large_image', title, description, images: [imageUrl(p, 1200)] },
+    twitter: { card: 'summary_large_image', title, description, images: [imageUrl(p)] },
   };
 }
 
@@ -89,7 +89,7 @@ export default async function ProductPage({ params }: Props) {
       </Breadcrumb>
 
       <div className="grid items-start gap-6 md:grid-cols-[1.1fr_1fr] lg:gap-14">
-        <Zoomable src={imageUrl(p, 1200)} full={imageUrl(p, 2000)} alt={productTitle(p)} />
+        <Zoomable image={productImage(p)} alt={productTitle(p)} />
 
         <div>
           <p className="mb-2.5 text-xs font-semibold tracking-[0.14em] text-bronze uppercase">

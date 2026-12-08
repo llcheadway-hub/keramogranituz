@@ -2,9 +2,12 @@
 
 import { ZoomIn } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import Image from 'next/image';
+
+type ImageProps = { src: string; width: number; height: number; blurDataURL: string };
 
 /** Product photo that opens full-size in a shadcn Dialog. */
-export function Zoomable({ src, full, alt }: { src: string; full: string; alt: string }) {
+export function Zoomable({ image, alt }: { image: ImageProps; alt: string }) {
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -13,13 +16,14 @@ export function Zoomable({ src, full, alt }: { src: string; full: string; alt: s
           aria-label="Увеличить фото"
           className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden rounded-2xl bg-muted ring-1 ring-foreground/10"
         >
-          <img
-            src={src}
+          <Image
+            {...image}
             alt={alt}
-            width={1200}
-            height={1200}
+            placeholder="blur"
+            style={{ objectFit: 'contain' }}
+            sizes="(max-width: 768px) 100vw, 55vw"
+            loading="eager"
             fetchPriority="high"
-            referrerPolicy="no-referrer"
             className="size-full object-contain"
           />
           <span
@@ -32,10 +36,12 @@ export function Zoomable({ src, full, alt }: { src: string; full: string; alt: s
       </DialogTrigger>
       <DialogContent className="max-h-[94dvh] w-auto max-w-[94vw] place-items-center bg-transparent p-0 ring-0 sm:max-w-[94vw] [&>button]:bg-white/90">
         <DialogTitle className="sr-only">{alt}</DialogTitle>
-        <img
-          src={full}
+        <Image
+          src={image.src}
+          width={image.width}
+          height={image.height}
           alt={alt}
-          referrerPolicy="no-referrer"
+          sizes="94vw"
           className="max-h-[94dvh] max-w-[94vw] rounded-lg object-contain"
         />
       </DialogContent>

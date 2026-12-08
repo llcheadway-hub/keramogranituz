@@ -78,7 +78,7 @@ export function productSchema(p: Product) {
         sku: p.slug.toUpperCase(),
         mpn: p.name,
         url,
-        image: [imageUrl(p, 2000), imageUrl(p, 1200)],
+        image: [imageUrl(p)],
         description: `Керамогранит ${p.name} от ${p.manufacturer} (${p.country}), формат ${formatSize(
           p.size,
         )} см, поверхность — ${p.finish.toLowerCase()}, дизайн «${p.design}». Скидка ${p.discount}%, в наличии ${p.stock} м².`,
