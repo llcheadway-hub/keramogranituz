@@ -19,6 +19,18 @@ bun run build    # статический сайт в папке out/
 bunx shadcn@latest add <component>   # добавить компонент shadcn/ui
 ```
 
+## Хостинг: Cloudflare Pages
+
+Проект подключён к Cloudflare Pages через GitHub: каждый пуш в `main` публикует сайт, остальные ветки получают превью-адрес (он закрыт от индексации в `public/_headers`).
+
+Настройки проекта в Cloudflare (Workers & Pages → проект → Settings → Build):
+
+- Build command: `bun install --frozen-lockfile && bun run build`
+- Build output directory: `out`
+- Переменные окружения (Production): `BUN_VERSION` = `1.4.5`, `NEXT_PUBLIC_SITE_URL` = адрес сайта, например `https://keramogranituz.pages.dev`
+
+На Cloudflare сайт открывается из корня домена — сборка сама это определяет по переменной `CF_PAGES`.
+
 ## Свой домен
 
 Добавить `public/CNAME` с доменом, в workflow задать `NEXT_PUBLIC_BASE_PATH=""` и `NEXT_PUBLIC_SITE_URL=https://домен`.

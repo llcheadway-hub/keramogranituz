@@ -3,9 +3,8 @@ import { abs } from '@/lib/site';
 
 export const dynamic = 'force-static';
 
-// Note: on github.io the site is in a subfolder, so search engines read robots.txt from the
-// domain root, not from here. This file starts working once a custom domain is connected.
-// For now submit sitemap.xml manually in Google Search Console / Yandex Webmaster.
+// Works on Cloudflare Pages (site at the domain root). On github.io the site is in a subfolder,
+// so search engines ignore this file there — submit sitemap.xml in Search Console instead.
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', allow: '/' },
