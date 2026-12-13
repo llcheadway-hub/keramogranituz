@@ -1,6 +1,7 @@
 'use client';
 
 import { ZoomIn } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import Image from 'next/image';
 
@@ -8,12 +9,13 @@ type ImageProps = { src: string; width: number; height: number; blurDataURL: str
 
 /** Product photo that opens full-size in a shadcn Dialog. */
 export function Zoomable({ image, alt }: { image: ImageProps; alt: string }) {
+  const t = useTranslations('product');
   return (
     <Dialog>
       <DialogTrigger asChild>
         <button
           type="button"
-          aria-label="Увеличить фото"
+          aria-label={t('zoom')}
           className="group relative block aspect-square w-full cursor-zoom-in overflow-hidden"
         >
           <Image
