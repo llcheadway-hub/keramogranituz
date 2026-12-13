@@ -41,12 +41,12 @@ export function ProductCard({ p, priority = false }: { p: Product; priority?: bo
             {p.manufacturer} · {p.country}
           </p>
           <h3 className="text-sm font-semibold tracking-wide sm:text-base">{p.name}</h3>
-          <ul className="mt-2 mb-3 flex flex-wrap gap-x-3.5 gap-y-1 text-[11px] text-muted-foreground sm:mb-4 sm:text-[13px]">
+          <ul className="mt-2 mb-3 flex flex-wrap gap-x-3.5 gap-y-1 text-[11px] font-semibold text-foreground sm:mb-4 sm:text-[13px]">
             <li className="inline-flex items-center gap-1.5">
-              <Ruler className="size-3.5" aria-hidden="true" /> {formatSize(p.size)} см
+              <Ruler className="size-3.5 text-muted-foreground" aria-hidden="true" /> {formatSize(p.size)} см
             </li>
             <li className="inline-flex items-center gap-1.5">
-              <Layers className="size-3.5" aria-hidden="true" /> {p.finish}
+              <Layers className="size-3.5 text-muted-foreground" aria-hidden="true" /> {p.finish}
             </li>
           </ul>
 

@@ -36,11 +36,18 @@ export type Product = {
   stock: number;
   price: number;
   oldPrice: number;
+  /** Percent off oldPrice, computed from price and oldPrice — not stored in products.json */
   discount: number;
   driveId: string;
 };
 
-export const products = rawProducts as Product[];
+/** Whole percent saved: price 72 600, old price 207 400 → 65 */
+export const discountPercent = (price: number, oldPrice: number) => Math.round((1 - price / oldPrice) * 100);
+
+export const products: Product[] = (rawProducts as Omit<Product, 'discount'>[]).map((p) => ({
+  ...p,
+  discount: discountPercent(p.price, p.oldPrice),
+}));
 
 export const getProduct = (slug: string) => products.find((p) => p.slug === slug);
 
