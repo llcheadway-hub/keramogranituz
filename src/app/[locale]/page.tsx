@@ -16,7 +16,6 @@ export default async function HomePage({ params }: { params: Promise<{ locale: L
 
   const stats = [
     { icon: Tag, value: t('statDiscount', { max: maxDiscount }), text: t('statDiscountText') },
-    { icon: Package, value: t('statStock', { stock: formatPrice(totalStock) }), text: t('statStockText') },
     { icon: Ruler, value: t('statCollections', { count: products.length }), text: t('statCollectionsText') },
   ];
 
