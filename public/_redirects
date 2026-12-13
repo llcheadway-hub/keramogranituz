@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects. Every page lives under its language: /ru/… and /uz/… (see src/i18n/routing.ts).
+
+# Bare domain → Russian version. 302, not 301: browsers cache a 301 forever, which would rule out choosing
+# the language by browser settings later.
+/              /ru/               302
+
+# Links from before the Uzbek version (search results, shared links) → the same page in Russian
+/tile/*        /ru/tile/:splat    301

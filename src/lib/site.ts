@@ -1,6 +1,7 @@
 import rawProducts from '@/data/products.json';
 import rawImageMeta from '@/data/image-meta.json';
 import { widthsFor } from '@/lib/image-widths.mjs';
+import { routing, type Locale } from '@/i18n/routing';
 
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
@@ -9,12 +10,8 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? 'https://keramogranituz.pages.dev'
 ).replace(/\/$/, '');
 
+/** Language-independent settings. Names, descriptions and other texts are in src/messages/{ru,uz}.json */
 export const SITE = {
-  name: 'Распродажа керамогранита',
-  shortName: 'Керамогранит',
-  description:
-    'Распродажа складских остатков керамогранита Italon, Kerranova, Zerde, Steppe со скидкой до 65%. Форматы 30×60, 60×60, 60×120, 45×90, 80×160. Цены в сумах за м².',
-  locale: 'ru_RU',
   currency: 'UZS',
   /** Fill in to show contact buttons and enrich Organization schema. Empty = hidden. */
   contacts: {
@@ -53,6 +50,18 @@ export const getProduct = (slug: string) => products.find((p) => p.slug === slug
 
 /** Absolute URL for a site path, e.g. abs('/tile/x/') */
 export const abs = (path = '/') => `${SITE_URL}${path}`;
+
+/** Absolute URL of a page in a locale: localeUrl('uz', '/tile/x/') → https://…/uz/tile/x/ */
+export const localeUrl = (locale: Locale, path = '/') => abs(`/${locale}${path}`);
+
+/**
+ * Canonical and hreflang links for a page, for generateMetadata and the sitemap.
+ * x-default points to Russian, where the bare domain redirects.
+ */
+export const languageAlternates = (path: string) => ({
+  ...Object.fromEntries(routing.locales.map((l) => [l, localeUrl(l, path)])),
+  'x-default': localeUrl(routing.defaultLocale, path),
+});
 
 /** Path to a file in /public that respects basePath */
 export const asset = (path: string) => `${BASE_PATH}${path}`;
@@ -94,16 +103,15 @@ export const formatPhone = (phone: string) => {
 export const formatPrice = (n: number) =>
   new Intl.NumberFormat('ru-RU').format(n).replace(/ /g, ' ');
 
-export const productTitle = (p: Product) =>
-  `Керамогранит ${p.manufacturer} ${p.name} ${formatSize(p.size)} см`;
-
+/** Catalog filters. Labels are catalog.<key> in the messages; design values are translated via terms.* */
 export const FILTERS = {
-  brand: { label: 'Бренд', values: ['Zerde', 'Steppe', 'Italon', 'Kerranova'] },
-  size: { label: 'Размер', values: ['30x60', '60x60', '45x90', '60x120', '80x160'] },
-  design: { label: 'Дизайн', values: ['Мрамор', 'Натуральный камень', 'Бетон'] },
+  brand: ['Zerde', 'Steppe', 'Italon', 'Kerranova'],
+  size: ['30x60', '60x60', '45x90', '60x120', '80x160'],
+  design: ['Мрамор', 'Натуральный камень', 'Бетон'],
 } as const;
 
 export type FilterKey = keyof typeof FILTERS;
 
 export const maxDiscount = Math.max(...products.map((p) => p.discount));
+export const minDiscount = Math.min(...products.map((p) => p.discount));
 export const minPrice = Math.min(...products.map((p) => p.price));

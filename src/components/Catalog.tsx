@@ -2,11 +2,13 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { SlidersHorizontal, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Sheet, SheetContent, SheetDescription, SheetFooter, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet';
 import { Toggle } from '@/components/ui/toggle';
+import { useTerm } from '@/i18n/terms';
 import { FILTERS, formatSize, type FilterKey, type Product } from '@/lib/site';
 import { ProductCard } from './ProductCard';
 
@@ -16,26 +18,21 @@ type Sort = 'stock' | 'discount' | 'price-asc' | 'price-desc';
 const EMPTY: Selected = { brand: [], size: [], design: [] };
 const KEYS = Object.keys(FILTERS) as FilterKey[];
 
-const SORTS: { value: Sort; label: string }[] = [
-  { value: 'stock', label: 'По наличию' },
-  { value: 'discount', label: 'По скидке' },
-  { value: 'price-asc', label: 'Сначала дешевле' },
-  { value: 'price-desc', label: 'Сначала дороже' },
-];
+const SORTS = [
+  { value: 'stock', label: 'sortStock' },
+  { value: 'discount', label: 'sortDiscount' },
+  { value: 'price-asc', label: 'sortPriceAsc' },
+  { value: 'price-desc', label: 'sortPriceDesc' },
+] as const satisfies { value: Sort; label: string }[];
 
 const matches = (p: Product, sel: Selected, skip?: FilterKey) =>
   KEYS.every((k) => k === skip || sel[k].length === 0 || sel[k].includes(p[k]));
 
-const plural = (n: number) => {
-  const m10 = n % 10, m100 = n % 100;
-  if (m10 === 1 && m100 !== 11) return 'позиция';
-  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'позиции';
-  return 'позиций';
-};
-
-const label = (k: FilterKey, v: string) => (k === 'size' ? formatSize(v) : v);
-
 export function Catalog({ products }: { products: Product[] }) {
+  const t = useTranslations('catalog');
+  const term = useTerm();
+  const label = (k: FilterKey, v: string) => (k === 'size' ? formatSize(v) : k === 'design' ? term(v) : v);
+
   const [sel, setSel] = useState<Selected>(EMPTY);
   const [sort, setSort] = useState<Sort>('stock');
 
@@ -45,7 +42,7 @@ export function Catalog({ products }: { products: Product[] }) {
     const next = { ...EMPTY };
     KEYS.forEach((k) => {
       const v = q.get(k);
-      if (v) next[k] = v.split(',').filter((x) => (FILTERS[k].values as readonly string[]).includes(x));
+      if (v) next[k] = v.split(',').filter((x) => (FILTERS[k] as readonly string[]).includes(x));
     });
     const s = q.get('sort') as Sort | null;
     if (s && SORTS.some((o) => o.value === s)) setSort(s);
@@ -81,10 +78,10 @@ export function Catalog({ products }: { products: Product[] }) {
       {KEYS.map((k) => (
         <fieldset key={k}>
           <legend className="mb-3 text-xs font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-            {FILTERS[k].label}
+            {t(k)}
           </legend>
           <div className="flex flex-wrap gap-2">
-            {FILTERS[k].values.map((v) => {
+            {FILTERS[k].map((v) => {
               const count = products.filter((p) => p[k] === v && matches(p, sel, k)).length;
               const on = sel[k].includes(v);
               return (
@@ -113,22 +110,20 @@ export function Catalog({ products }: { products: Product[] }) {
         <Sheet>
           <SheetTrigger asChild>
             <Button variant="outline" className="h-11 rounded-full px-4 lg:hidden">
-              <SlidersHorizontal /> Фильтры
+              <SlidersHorizontal /> {t('filters')}
               {activeCount > 0 && <Badge className="rounded-full">{activeCount}</Badge>}
             </Button>
           </SheetTrigger>
           <SheetContent side="left" className="w-[88vw] max-w-sm gap-0">
             <SheetHeader>
-              <SheetTitle>Фильтры</SheetTitle>
-              <SheetDescription>
-                {visible.length} {plural(visible.length)}
-              </SheetDescription>
+              <SheetTitle>{t('filters')}</SheetTitle>
+              <SheetDescription>{t('count', { count: visible.length })}</SheetDescription>
             </SheetHeader>
             <div className="flex-1 overflow-y-auto px-4 pb-4">{filterGroups}</div>
             {activeCount > 0 && (
               <SheetFooter>
                 <Button variant="outline" className="h-11" onClick={reset}>
-                  Сбросить фильтры
+                  {t('reset')}
                 </Button>
               </SheetFooter>
             )}
@@ -136,17 +131,17 @@ export function Catalog({ products }: { products: Product[] }) {
         </Sheet>
 
         <p className="mr-auto text-sm text-muted-foreground" aria-live="polite">
-          {visible.length} {plural(visible.length)}
+          {t('count', { count: visible.length })}
         </p>
 
         <Select value={sort} onValueChange={(v) => setSort(v as Sort)}>
-          <SelectTrigger className="h-11! min-w-44 rounded-full bg-card px-4" aria-label="Сортировка">
+          <SelectTrigger className="h-11! min-w-44 rounded-full bg-card px-4" aria-label={t('sort')}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent align="end">
             {SORTS.map((o) => (
               <SelectItem key={o.value} value={o.value}>
-                {o.label}
+                {t(o.label)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -154,25 +149,25 @@ export function Catalog({ products }: { products: Product[] }) {
       </div>
 
       <div className="grid items-start gap-8 lg:grid-cols-[260px_minmax(0,1fr)]">
-        <aside aria-label="Фильтры каталога" className="sticky top-24 hidden lg:block">
+        <aside aria-label={t('filtersAria')} className="sticky top-24 hidden lg:block">
           {filterGroups}
           {activeCount > 0 && (
             <Button variant="ghost" className="mt-4 h-10 px-0 text-muted-foreground hover:bg-transparent" onClick={reset}>
-              <X /> Сбросить фильтры
+              <X /> {t('reset')}
             </Button>
           )}
         </aside>
 
         <div className="min-w-0">
           {activeCount > 0 && (
-            <ul className="mb-5 flex flex-wrap gap-2" aria-label="Выбранные фильтры">
+            <ul className="mb-5 flex flex-wrap gap-2" aria-label={t('selected')}>
               {KEYS.flatMap((k) =>
                 sel[k].map((v) => (
                   <li key={k + v}>
                     <Badge asChild variant="secondary" className="h-8 cursor-pointer rounded-full px-3 text-[13px]">
                       <button type="button" onClick={() => toggle(k, v)}>
                         {label(k, v)} <X />
-                        <span className="sr-only">— убрать фильтр</span>
+                        <span className="sr-only">{t('removeFilter')}</span>
                       </button>
                     </Badge>
                   </li>
@@ -189,9 +184,9 @@ export function Catalog({ products }: { products: Product[] }) {
             </div>
           ) : (
             <div className="grid justify-items-center gap-4 rounded-xl border border-dashed border-input px-6 py-16 text-center text-muted-foreground">
-              <p>По выбранным фильтрам ничего не найдено.</p>
+              <p>{t('empty')}</p>
               <Button className="h-11 rounded-full px-6" onClick={reset}>
-                Показать все товары
+                {t('showAll')}
               </Button>
             </div>
           )}
